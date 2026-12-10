@@ -3,14 +3,14 @@
 /************************************************************************
  * @description This is a template as a starting point for your AutoHotKey projects.
  * @author Melo (melo@meloprofessional.com)
- * @date 2026/09/10
+ * @date 2026/12/10
  * @releasedate 2026/04/24
- * @version 3.6.2.1
+ * @version 3.6.2.103
  ***********************************************************************/
 
 AppName := "Template"
 ;@Ahk2Exe-Let U_AppName = %A_PriorLine%
-AppVersion := "3.6.2.1"
+AppVersion := "3.6.2.103"
 ;@Ahk2Exe-Let U_Version = %A_PriorLine%
 AppDescription := "This is a template as a starting point for your AutoHotKey projects. This is a template as a starting point for your AutoHotKey projects."
 ;@endregion
@@ -50,7 +50,7 @@ KeyHistory(0)
 ;#Include *i <_Color_Picker_Dialog>
 ;#Include *i <_HotkeysRecorder>
 ;#Include *i <_ODColors>
-;#Include *i <_OSDCustom>
+#Include *i <_OSDCustom>
 #Include *i <_AutoUpdater>
 #Include *i <_SplashScreen>
 ;#Include *i <_SplashOSD>
@@ -94,3 +94,4 @@ IsSet(CheckReloadArgs) ? CheckReloadArgs() : 0
 ;throw Error('Message', A_ThisFunc, )
 ;a := "test"
 ;OutputDebug(a) ; debug tab
+
