@@ -1,8 +1,8 @@
 /************************************************************************
  * @description Automatic Backup and Compilation Manager for AHK v2.
  * @author Melo (melo@meloprofessional.com) and Pj
- * @date 2026/12/10
- * @version 1.9.0 (_bkpPrefix option)
+ * @date 2026/12/14
+ * @version 1.9.100 (_bkpPrefix fix)
  * 
  * FEATURES:
  * - Creates an isolated '.versions\' directory automatically inside A_ScriptDir.
@@ -73,15 +73,15 @@ Backup() {
         newestTimestamp := ""
 
         Loop Files, versionsDir "\*", "FD" {
-            if (InStr(A_LoopFileName, AppVersion) = 1) {
+            if (InStr(A_LoopFileName, AppVersion) = 1 + StrLen(_bkpPrefix) ) {
                 hasExistingBackup := true
                 
                 ; Extract everything after the AppVersion and separator
-                rawTime := SubStr(A_LoopFileName, StrLen(AppVersion) + StrLen(_bkpSeparator) + 1)
+                rawTime := SubStr(A_LoopFileName, StrLen(AppVersion) + StrLen(_bkpSeparator) + 1 + StrLen(_bkpPrefix))
                 
                 ; Strip everything except pure digits (removes dots, spaces, underscores, and text)
                 cleanTime := RegExReplace(rawTime, "\D")
-                
+
                 ; Safe-check that we have a valid timestamp length before running DateDiff
                 if (StrLen(cleanTime) >= 14) {
                     cleanTime := SubStr(cleanTime, 1, 14)
